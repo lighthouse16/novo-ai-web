@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-canvas: #ffffff;
+  --color-subtle: #f7f9fb;
+  --color-ink: #0b1c36;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+  --color-emerald-brand: #008f72;
+  --color-emerald-hover: #00755d;
+  --color-mint-brand: #52d1c1;
+  --color-mint-soft: #e4f7f3;
+  --color-amber-brand: #ecc068;
+  --color-slate-brand: #4d6073;
+  --color-hairline: #e6ecf2;
+  --color-button-line: #cfd8e3;
+}
+
+:root {
+  --shadow-node: 0 12px 30px -10px rgba(11, 28, 54, 0.14), 0 2px 8px rgba(11, 28, 54, 0.05);
+  --shadow-float-card: 0 24px 60px -18px rgba(11, 28, 54, 0.15), 0 6px 18px -6px rgba(11, 28, 54, 0.06);
+  --shadow-cta: 0 10px 24px -10px rgba(0, 143, 114, 0.45);
+  --shadow-pill-white: 0 6px 18px -8px rgba(11, 28, 54, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: #ffffff;
+    color: #0b1c36;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    background: #ffffff;
+    color: #0b1c36;
+    overflow-x: hidden;
+  }
+}
+
+/* Surface utility classes scoped inside @layer components for predictable override order */
+@layer components {
+  .hero-mint-aura {
+    background: radial-gradient(
+      ellipse 64% 72% at 32% 52%,
+      rgba(88, 224, 200, 0.36) 0%,
+      rgba(88, 224, 200, 0.14) 44%,
+      rgba(88, 224, 200, 0) 76%
+    );
+    filter: blur(22px);
+  }
+
+  .hero-amber-aura {
+    background: radial-gradient(
+      ellipse 64% 72% at 68% 52%,
+      rgba(236, 192, 104, 0.42) 0%,
+      rgba(236, 192, 104, 0.18) 44%,
+      rgba(236, 192, 104, 0) 76%
+    );
+    filter: blur(22px);
+  }
+
+  .hero-floating-card {
+    background: #ffffff;
+    border: 1px solid rgba(11, 28, 54, 0.06);
+    box-shadow: var(--shadow-float-card);
+  }
+
+  .hero-orbital-node {
+    background: #ffffff;
+    border: 1px solid rgba(11, 28, 54, 0.07);
+    box-shadow: var(--shadow-node);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
